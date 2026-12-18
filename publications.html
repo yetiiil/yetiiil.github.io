@@ -142,6 +142,11 @@ inlineCSS: >-
           {{ pub.abstract }}
         </div>
         <div style="display: flex; margin-top: 0.5rem; gap: 0.7rem;">
+          {% if pub.venue_link contains 'openreview.net/forum' %}
+            <a href="{{ pub.venue_link }}" class="button" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-link" aria-hidden="true"></i><div>OpenReview</div>
+            </a>
+          {% endif %}
           {% if pub.DOI %}
             <a href="{{ pub.DOI }}" class="button" target="_blank" rel="noopener noreferrer">
               <i class="fa-solid fa-link" aria-hidden="true"></i><div>DOI</div>
